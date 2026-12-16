@@ -53,8 +53,11 @@ It initializes GPA to 0.0 and credits to 0.
 Names, IDs, and majors cannot be null or blank.
 GPA must be a finite number between 0.0 and 4.0.
 Credits and added credits cannot be negative.
-
 The project assumes a GPA scale of 0.0–4.0.
+
+Invalid input is handled using conditions and printed error messages.
+Invalid student updates keep the previous value. Invalid course names
+and instructors use "Unknown", and an invalid course size defaults to 1.
 
 ## 3. Course Class
 

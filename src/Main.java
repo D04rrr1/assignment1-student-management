@@ -51,8 +51,8 @@ public class Main {
 
     public static Student getTopStudent(Student[] arr) {
         if (arr == null) {
-            throw new IllegalArgumentException(
-                    "Student array cannot be null.");
+            System.out.println("Error: Student array cannot be null.");
+            return null;
         }
 
         Student top = null;
@@ -70,8 +70,8 @@ public class Main {
 
     public static int countHonors(Student[] arr) {
         if (arr == null) {
-            throw new IllegalArgumentException(
-                    "Student array cannot be null.");
+            System.out.println("Error: Student array cannot be null.");
+            return 0;
         }
 
         int count = 0;
@@ -87,8 +87,8 @@ public class Main {
 
     public static int totalCredits(Student[] arr) {
         if (arr == null) {
-            throw new IllegalArgumentException(
-                    "Student array cannot be null.");
+            System.out.println("Error: Student array cannot be null.");
+            return 0;
         }
 
         int total = 0;

@@ -6,21 +6,28 @@ public class Student {
     private int credits;
 
     public Student(String name, String id, String major) {
+        this.name = "Unknown";
+        this.id = "Unknown";
+        this.major = "Unknown";
+
         setName(name);
         setId(id);
         setMajor(major);
+
         this.gpa = 0.0;
         this.credits = 0;
     }
+
     public String getName() {
         return name;
     }
 
     public void setName(String name) {
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Name cannot be empty.");
+        if (name != null && !name.trim().isEmpty()) {
+            this.name = name;
+        } else {
+            System.out.println("Error: Name cannot be empty.");
         }
-        this.name = name;
     }
 
     public String getId() {
@@ -28,10 +35,11 @@ public class Student {
     }
 
     public void setId(String id) {
-        if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("ID cannot be empty.");
+        if (id != null && !id.trim().isEmpty()) {
+            this.id = id;
+        } else {
+            System.out.println("Error: ID cannot be empty.");
         }
-        this.id = id;
     }
 
     public String getMajor() {
@@ -39,10 +47,11 @@ public class Student {
     }
 
     public void setMajor(String major) {
-        if (major == null || major.isBlank()) {
-            throw new IllegalArgumentException("Major cannot be empty.");
+        if (major != null && !major.trim().isEmpty()) {
+            this.major = major;
+        } else {
+            System.out.println("Error: Major cannot be empty.");
         }
-        this.major = major;
     }
 
     public double getGpa() {
@@ -50,11 +59,11 @@ public class Student {
     }
 
     public void setGpa(double gpa) {
-        if (!Double.isFinite(gpa) || gpa < 0.0 || gpa > 4.0) {
-            throw new IllegalArgumentException(
-                    "GPA must be between 0.0 and 4.0.");
+        if (gpa >= 0.0 && gpa <= 4.0) {
+            this.gpa = gpa;
+        } else {
+            System.out.println("Error: GPA must be between 0 and 4.");
         }
-        this.gpa = gpa;
     }
 
     public int getCredits() {
@@ -62,18 +71,19 @@ public class Student {
     }
 
     public void setCredits(int credits) {
-        if (credits < 0) {
-            throw new IllegalArgumentException(
-                    "Credits cannot be negative.");
+        if (credits >= 0) {
+            this.credits = credits;
+        } else {
+            System.out.println("Error: Credits cannot be negative.");
         }
-        this.credits = credits;
     }
+
     public void addCredits(int c) {
-        if (c < 0) {
-            throw new IllegalArgumentException(
-                    "Added credits cannot be negative.");
+        if (c >= 0) {
+            credits = credits + c;
+        } else {
+            System.out.println("Error: Added credits cannot be negative.");
         }
-        setCredits(Math.addExact(credits, c));
     }
 
     public void updateGPA(double newGPA) {
@@ -84,12 +94,11 @@ public class Student {
         return gpa >= 3.5;
     }
 
-    @Override
     public String toString() {
-        return "Student{name='" + name
-                + "', id='" + id
-                + "', major='" + major
-                + "', gpa=" + gpa
-                + ", credits=" + credits + "}";
+        return "Student: " + name
+                + ", ID: " + id
+                + ", Major: " + major
+                + ", GPA: " + gpa
+                + ", Credits: " + credits;
     }
 }

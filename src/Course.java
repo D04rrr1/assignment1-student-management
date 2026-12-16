@@ -4,32 +4,37 @@ public class Course {
     private Student[] students;
 
     public Course(String courseName, String instructor, int size) {
-        if (courseName == null || courseName.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Course name cannot be empty.");
-        }
-        if (instructor == null || instructor.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Instructor cannot be empty.");
-        }
-        if (size <= 0) {
-            throw new IllegalArgumentException(
-                    "Course size must be positive.");
+        if (courseName != null && !courseName.trim().isEmpty()) {
+            this.courseName = courseName;
+        } else {
+            this.courseName = "Unknown";
+            System.out.println("Error: Course name cannot be empty.");
         }
 
-        this.courseName = courseName;
-        this.instructor = instructor;
-        this.students = new Student[size];
+        if (instructor != null && !instructor.trim().isEmpty()) {
+            this.instructor = instructor;
+        } else {
+            this.instructor = "Unknown";
+            System.out.println("Error: Instructor cannot be empty.");
+        }
+
+        if (size > 0) {
+            students = new Student[size];
+        } else {
+            students = new Student[1];
+            System.out.println("Error: Invalid size. Using size 1.");
+        }
     }
 
     public void addStudent(Student s, int index) {
         if (s == null) {
-            throw new IllegalArgumentException(
-                    "Student cannot be null.");
+            System.out.println("Error: Student cannot be null.");
+            return;
         }
+
         if (index < 0 || index >= students.length) {
-            throw new IndexOutOfBoundsException(
-                    "Invalid student index: " + index);
+            System.out.println("Error: Invalid index.");
+            return;
         }
 
         students[index] = s;
@@ -39,9 +44,9 @@ public class Course {
         double sum = 0.0;
         int count = 0;
 
-        for (Student student : students) {
-            if (student != null) {
-                sum += student.getGpa();
+        for (int i = 0; i < students.length; i++) {
+            if (students[i] != null) {
+                sum = sum + students[i].getGpa();
                 count++;
             }
         }
@@ -56,11 +61,13 @@ public class Course {
     public Student highestCreditStudent() {
         Student highest = null;
 
-        for (Student student : students) {
-            if (student != null) {
-                if (highest == null
-                        || student.getCredits() > highest.getCredits()) {
-                    highest = student;
+        for (int i = 0; i < students.length; i++) {
+            if (students[i] != null) {
+                if (highest == null) {
+                    highest = students[i];
+                } else if (students[i].getCredits()
+                        > highest.getCredits()) {
+                    highest = students[i];
                 }
             }
         }
@@ -68,19 +75,18 @@ public class Course {
         return highest;
     }
 
-    @Override
     public String toString() {
         int count = 0;
 
-        for (Student student : students) {
-            if (student != null) {
+        for (int i = 0; i < students.length; i++) {
+            if (students[i] != null) {
                 count++;
             }
         }
 
-        return "Course{name='" + courseName
-                + "', instructor='" + instructor
-                + "', enrolled=" + count
-                + ", capacity=" + students.length + "}";
+        return "Course: " + courseName
+                + ", Instructor: " + instructor
+                + ", Enrolled: " + count
+                + ", Capacity: " + students.length;
     }
 }
